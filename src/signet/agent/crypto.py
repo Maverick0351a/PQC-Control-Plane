@@ -24,6 +24,10 @@ from .signer import Signer
 import cbor2
 
 
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")
+
+
 # Digests
 def sha384(data: bytes) -> bytes:
     return hashlib.sha384(data).digest()

@@ -84,3 +84,7 @@ class KmsSigner:
 
     def pubkey(self, key_ref: str) -> bytes:  # pragma: no cover
         raise NotImplementedError("Return raw public key bytes from KMS/HSM")
+
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

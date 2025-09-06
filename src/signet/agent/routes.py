@@ -7,7 +7,6 @@ import datetime
 from pathlib import Path
 
 from .config import load_agent_config
-from .aegis import plan as aegis_plan
 from .sentinel import probe_headers_budget, weekly_pathlab_job
 from .vkc import build_vkc, build_vkc_with_signer
 from .signer import PycaSigner, OqsSigner, KmsSigner
@@ -90,3 +89,6 @@ async def emit_vkc_signer(route: str | None = None):
 def include_agent_routes(app):
     # Backward-compatible helper: include under /agent with tag
     app.include_router(router, prefix="/agent", tags=["agent"])
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

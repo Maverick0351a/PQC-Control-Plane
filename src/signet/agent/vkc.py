@@ -97,3 +97,6 @@ def build_vkc_with_signer(plan: Dict[str, Any], *, signer: Signer, key_ref: str,
     vdc2 = build_vdc(meta, pd_list, receipts=[cose], anchors=anchors, timestamps=[])
     buf = file_write_vdc(vdc2)
     return buf, {"bytes": len(buf)}
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

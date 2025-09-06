@@ -1,0 +1,95 @@
+name: signet-proof-fabric
+
+services:
+  control-plane:
+    build: ../../
+    image: signet-pqc-mvp:latest
+    environment:
+      - FEATURE_PCH=${FEATURE_PCH:-true}
+      - PCH_ADVISORY=${PCH_ADVISORY:-true}
+      - REDIS_URL=redis://redis:6379/0
+      - DATA_DIR=/app/var/data
+      - SERVER_SIGNING_KEY=/app/keys/sth_ed25519_sk.pem
+      - CLIENT_KEYS=/app/config/clients.json
+      - BINDING_TYPE=tls-exporter
+      - BINDING_HEADER=X-TLS-Exporter
+      - REQUIRE_TLS_EXPORTER=true
+      - SIGNET_EVG_ENABLED=true
+      - RECEIPTS_SINK_URL=http://evg:8088/ingest
+    depends_on:
+      - redis
+      - evg
+  # proof-gate removed with agent extraction
+    ports:
+      - "18081:8080"
+    volumes:
+      - ../../keys:/app/keys:ro
+      - ../../config:/app/config:ro
+      - ../../var:/app/var
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"
+
+  envoy:
+    build: ../../sandbox/envoy
+    image: signet-envoy:latest
+    depends_on:
+      - control-plane
+    ports:
+      - "18443:8443"
+    environment:
+      - BINDING_TYPE=tls-exporter
+    volumes:
+      - ./envoy-proof.yaml:/etc/envoy/envoy.yaml:ro
+      - ../../sandbox/envoy/certs:/etc/envoy/certs:ro
+
+  prometheus:
+    image: prom/prometheus:latest
+    depends_on:
+      - control-plane
+    ports:
+      - "19090:9090"
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    depends_on:
+      - prometheus
+    ports:
+      - "13000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ../grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ../grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - grafana_data:/var/lib/grafana
+
+  evg:
+    build: ../../src/signet/evg
+    image: signet-evg:latest
+    environment:
+      - EVG_PORT=8088
+    ports:
+      - "28088:8088"
+
+  # proof-gate removed
+
+  forge-manager:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo 'Forge manager placeholder started'; tail -f /dev/null"]
+    privileged: true
+    devices:
+      - "/dev/kvm:/dev/kvm"
+    volumes:
+      - ../../aegis/forge/microvm:/workspace/microvm
+    depends_on:
+      - redis
+
+volumes:
+  prom_data: {}
+  grafana_data: {}

@@ -74,3 +74,6 @@ async def metrics_json():
 @metrics_router.get("/metrics")
 def prometheus_metrics():
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

@@ -6,9 +6,9 @@ scrape_configs:
   - job_name: 'signet-app'
     metrics_path: /metrics
     static_configs:
-      - targets: ['app:8080']
+      - targets: ['control-plane:8080']
   - job_name: 'envoy'
     metrics_path: /stats/prometheus
     static_configs:
-      - targets: ['envoy:8443']
+      - targets: ['envoy:9901']
     scheme: http

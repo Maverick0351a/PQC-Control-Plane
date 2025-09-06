@@ -31,3 +31,6 @@ CFG = AgentConfig()
 # Back-compat with existing imports
 def load_agent_config() -> AgentConfig:  # pragma: no cover - shim
     return CFG
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

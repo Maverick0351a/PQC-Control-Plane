@@ -51,3 +51,6 @@ def verify_vdc(vdc_bytes: bytes, trust_dir: str) -> bool:
         if ed25519_verify(sign1, pk):
             return True
     return False
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

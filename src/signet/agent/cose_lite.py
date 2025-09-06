@@ -1,2 +1,2 @@
-# Compatibility shim: expose the tiny COSE_Sign1 helpers under cose_lite
-from .cose_tiny import Sign1, ed25519_sign, ed25519_verify  # re-export
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")

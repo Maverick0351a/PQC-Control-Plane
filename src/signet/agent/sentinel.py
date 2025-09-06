@@ -15,3 +15,6 @@ def probe_headers_budget() -> Dict[str, Any]:
 def weekly_pathlab_job() -> Dict[str, Any]:
     # Placeholder for scheduled replay/pentest
     return {"job": "weekly-pathlab", "status": "scheduled"}
+
+# Archived module: Aegis agent removed from Control Plane (see git tag 'pre-aegis-cut').
+raise RuntimeError("signet.agent.* removed; see tag 'pre-aegis-cut'")
